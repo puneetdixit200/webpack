@@ -1793,7 +1793,15 @@ declare class Chunk {
 	): Record<string, ChunkId[]>;
 
 	/**
-	 * Gets children of type in order.
+	 * Gets async entrypoint children of a specific order.
+	 */
+	getChildAsyncEntrypointsOfTypeInOrder(
+		chunkGraph: ChunkGraph,
+		type: string
+	): undefined | ChunkChildOfTypeInOrder[];
+
+	/**
+	 * Gets children chunks of a specific order.
 	 */
 	getChildrenOfTypeInOrder(
 		chunkGraph: ChunkGraph,
