@@ -6614,10 +6614,11 @@ declare class EntryOptionPlugin {
 		desc: EntryDescriptionNormalized
 	): EntryOptions;
 }
-type EntryOptions = { name?: string } & Omit<
-	EntryDescriptionNormalized,
-	"import"
->;
+type EntryOptions = {
+	name?: string;
+	prefetchOrder?: number;
+	preloadOrder?: number;
+} & Omit<EntryDescriptionNormalized, "import">;
 declare class EntryPlugin {
 	/**
 	 * An entry plugin which will handle creation of the EntryDependency
