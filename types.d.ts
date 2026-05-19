@@ -1793,6 +1793,31 @@ declare class Chunk {
 	): Record<string, ChunkId[]>;
 
 	/**
+	 * Same shape as {@link getChildIdsByOrders}, but only walks
+	 * `asyncEntrypointsIterable`. Use to opt in to worker prefetch / preload
+	 * hint discovery without inflating the cost of {@link getChildIdsByOrders}
+	 * for projects that don't use those hints on worker URLs.
+	 */
+	getChildAsyncEntrypointIdsByOrders(
+		chunkGraph: ChunkGraph,
+		filterFn?: (c: Chunk, chunkGraph: ChunkGraph) => boolean
+	): Record<string, ChunkId[]>;
+
+	/**
+	 * Same shape as {@link hasChildByOrder}, but only walks
+	 * `asyncEntrypointsIterable`. Pairs with {@link hasChildByOrder} in
+	 * runtime modules so worker chunks satisfy the prefetch / preload
+	 * handler gate without changing the cost of `hasChildByOrder` for
+	 * projects that don't use worker hints.
+	 */
+	hasAsyncEntrypointChildByOrder(
+		chunkGraph: ChunkGraph,
+		type: string,
+		includeDirectChildren?: boolean,
+		filterFn?: (c: Chunk, chunkGraph: ChunkGraph) => boolean
+	): boolean;
+
+	/**
 	 * Gets async entrypoint children of a specific order.
 	 */
 	getChildAsyncEntrypointsOfTypeInOrder(
