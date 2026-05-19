@@ -1,10 +1,9 @@
 "use strict";
 
-it("should emit prefetch <link> for new Worker(new URL(...)) when webpackPrefetch is set", () => {
+it("should emit prefetch <link> when webpackPrefetch is inside the inner new URL", () => {
 	// eslint-disable-next-line no-new
 	new Worker(
-		/* webpackPrefetch: true */
-		new URL("./prefetch.worker.js", import.meta.url)
+		new URL(/* webpackPrefetch: true */ "./prefetch.worker.js", import.meta.url)
 	);
 
 	const link = document.head._children.find(
@@ -17,11 +16,10 @@ it("should emit prefetch <link> for new Worker(new URL(...)) when webpackPrefetc
 	expect(link.as).toBe("script");
 });
 
-it("should emit preload <link> for new Worker(new URL(...)) when webpackPreload is set", () => {
+it("should emit preload <link> when webpackPreload is inside the inner new URL", () => {
 	// eslint-disable-next-line no-new
 	new Worker(
-		/* webpackPreload: true */
-		new URL("./preload.worker.js", import.meta.url)
+		new URL(/* webpackPreload: true */ "./preload.worker.js", import.meta.url)
 	);
 
 	const link = document.head._children.find(
@@ -32,4 +30,17 @@ it("should emit preload <link> for new Worker(new URL(...)) when webpackPreload 
 	);
 	expect(link).toBeDefined();
 	expect(link.as).toBe("script");
+});
+
+it("should ignore resource-hint comments placed outside the inner new URL", () => {
+	// eslint-disable-next-line no-new
+	new Worker(
+		/* webpackPreload: true */
+		new URL("./ignored.worker.js", import.meta.url)
+	);
+
+	const link = document.head._children.find(
+		(el) => el._type === "link" && /ignored_worker_js\.js$/.test(String(el.href))
+	);
+	expect(link).toBeUndefined();
 });
