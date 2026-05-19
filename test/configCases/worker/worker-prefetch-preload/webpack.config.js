@@ -30,5 +30,16 @@ module.exports = [
 		experiments: {
 			outputModule: true
 		}
+	},
+	{
+		...common,
+		name: "split-runtime",
+		output: {
+			filename: "[name].split.js",
+			chunkFilename: "[name].split.js"
+		},
+		optimization: {
+			runtimeChunk: "single"
+		}
 	}
 ];
