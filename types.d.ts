@@ -2034,6 +2034,20 @@ declare class ChunkGraph {
 	): ChunkConditionMap;
 
 	/**
+	 * Like {@link getChunkConditionMap}, but also walks `asyncEntrypointsIterable`
+	 * so worker chunk IDs land in the resulting map. The BFS over async
+	 * entrypoints is opt-in — call this only when worker prefetch / preload
+	 * link creation is actually needed (e.g. inside the `prefetchChunkHandlers`
+	 * / `preloadChunkHandlers` branches of a chunk-loading runtime module),
+	 * so projects that don't use `webpackPrefetch` / `webpackPreload` on
+	 * `new URL(..., import.meta.url)` keep the original cost profile.
+	 */
+	getChunkConditionMapIncludingAsyncEntrypoints(
+		chunk: Chunk,
+		filterFn: (c: Chunk, chunkGraph: ChunkGraph) => boolean
+	): ChunkConditionMap;
+
+	/**
 	 * Checks whether this chunk graph contains the chunk.
 	 */
 	hasModuleInGraph(
