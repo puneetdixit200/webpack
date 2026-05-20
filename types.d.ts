@@ -1793,40 +1793,7 @@ declare class Chunk {
 	): Record<string, ChunkId[]>;
 
 	/**
-	 * Same shape as {@link getChildIdsByOrders}, but only walks
-	 * `asyncEntrypointsIterable`. Use to opt in to worker prefetch / preload
-	 * hint discovery without inflating the cost of {@link getChildIdsByOrders}
-	 * for projects that don't use those hints on worker URLs.
-	 */
-	getChildAsyncEntrypointIdsByOrders(
-		chunkGraph: ChunkGraph,
-		filterFn?: (c: Chunk, chunkGraph: ChunkGraph) => boolean
-	): Record<string, ChunkId[]>;
-
-	/**
-	 * Same shape as {@link hasChildByOrder}, but only walks
-	 * `asyncEntrypointsIterable`. Pairs with {@link hasChildByOrder} in
-	 * runtime modules so worker chunks satisfy the prefetch / preload
-	 * handler gate without changing the cost of `hasChildByOrder` for
-	 * projects that don't use worker hints.
-	 */
-	hasAsyncEntrypointChildByOrder(
-		chunkGraph: ChunkGraph,
-		type: string,
-		includeDirectChildren?: boolean,
-		filterFn?: (c: Chunk, chunkGraph: ChunkGraph) => boolean
-	): boolean;
-
-	/**
-	 * Gets async entrypoint children of a specific order.
-	 */
-	getChildAsyncEntrypointsOfTypeInOrder(
-		chunkGraph: ChunkGraph,
-		type: string
-	): undefined | ChunkChildOfTypeInOrder[];
-
-	/**
-	 * Gets children chunks of a specific order.
+	 * Gets children of type in order.
 	 */
 	getChildrenOfTypeInOrder(
 		chunkGraph: ChunkGraph,
@@ -2054,20 +2021,6 @@ declare class ChunkGraph {
 	 * Gets chunk condition map.
 	 */
 	getChunkConditionMap(
-		chunk: Chunk,
-		filterFn: (c: Chunk, chunkGraph: ChunkGraph) => boolean
-	): ChunkConditionMap;
-
-	/**
-	 * Like {@link getChunkConditionMap}, but also walks `asyncEntrypointsIterable`
-	 * so worker chunk IDs land in the resulting map. The BFS over async
-	 * entrypoints is opt-in — call this only when worker prefetch / preload
-	 * link creation is actually needed (e.g. inside the `prefetchChunkHandlers`
-	 * / `preloadChunkHandlers` branches of a chunk-loading runtime module),
-	 * so projects that don't use `webpackPrefetch` / `webpackPreload` on
-	 * `new URL(..., import.meta.url)` keep the original cost profile.
-	 */
-	getChunkConditionMapIncludingAsyncEntrypoints(
 		chunk: Chunk,
 		filterFn: (c: Chunk, chunkGraph: ChunkGraph) => boolean
 	): ChunkConditionMap;
@@ -6661,11 +6614,10 @@ declare class EntryOptionPlugin {
 		desc: EntryDescriptionNormalized
 	): EntryOptions;
 }
-type EntryOptions = {
-	name?: string;
-	prefetchOrder?: number;
-	preloadOrder?: number;
-} & Omit<EntryDescriptionNormalized, "import">;
+type EntryOptions = { name?: string } & Omit<
+	EntryDescriptionNormalized,
+	"import"
+>;
 declare class EntryPlugin {
 	/**
 	 * An entry plugin which will handle creation of the EntryDependency
