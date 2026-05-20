@@ -512,7 +512,11 @@ class TestRunner {
 			const CurrentScript = require("../../helpers/CurrentScript");
 
 			const oldCurrentScript = document.currentScript;
-			document.currentScript = new CurrentScript(current);
+			document.currentScript = new CurrentScript(
+				current,
+				undefined,
+				this.testConfig.currentScriptNonce
+			);
 			try {
 				fn();
 			} finally {
