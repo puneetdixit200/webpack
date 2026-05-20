@@ -660,6 +660,21 @@ class TestRunner {
 					await link();
 				}
 
+				// `document.currentScript` is `null` inside an ES module, so
+				// to test the nonce-from-script-tag path for `output.module: true`
+				// bundles we register a fake `<script>` element whose `src`
+				// matches `import.meta.url` and whose `nonce` matches the
+				// `testConfig.currentScriptNonce`.
+				if (this.testConfig.currentScriptNonce && this._moduleScope.document) {
+					const document = this._moduleScope.document;
+					const script = document.createElement("script");
+					// Match `import.meta.url` (which doesn't carry the
+					// harness-injected `?testMeta` suffix).
+					script.src = pathToFileURL(modulePath).href;
+					script.nonce = this.testConfig.currentScriptNonce;
+					document.head.appendChild(script);
+				}
+
 				// Evaluate the module
 				await esm.evaluate();
 				if (esmReturnStatus === ESModuleStatus.Evaluated) return esm;

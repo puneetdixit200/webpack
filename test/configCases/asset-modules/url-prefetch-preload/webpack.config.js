@@ -1,7 +1,6 @@
 "use strict";
 
-/** @type {import("../../../../").Configuration} */
-module.exports = {
+const common = {
 	mode: "development",
 	target: "web",
 	output: {
@@ -18,3 +17,28 @@ module.exports = {
 		]
 	}
 };
+
+/** @type {import("../../../../").Configuration[]} */
+module.exports = [
+	{
+		...common,
+		name: "script",
+		output: {
+			...common.output,
+			filename: "[name].script.js"
+		}
+	},
+	{
+		...common,
+		name: "module",
+		output: {
+			...common.output,
+			filename: "[name].module.mjs",
+			module: true,
+			chunkFormat: "module"
+		},
+		experiments: {
+			outputModule: true
+		}
+	}
+];
