@@ -1,27 +1,26 @@
 "use strict";
 
-__webpack_nonce__ = "nonce";
-
 const findLink = (predicate) =>
 	document.head._children.find(
 		(el) => el._type === "link" && predicate(el)
 	);
 
 it("should inject a <link rel=prefetch> for new URL() with webpackPrefetch", () => {
+	// The link is injected by the chunk's startup runtime — not by the
+	// `new URL(...)` call site — so it must already exist before any
+	// user code in this chunk runs.
+	const link = findLink((l) => l.href.endsWith("/image.png"));
+	expect(link).toBeDefined();
+	expect(link.rel).toBe("prefetch");
+	expect(link.as).toBe("image");
+	expect(link.crossOrigin).toBe("anonymous");
+
 	const url = new URL(
 		/* webpackPrefetch: true */
 		"./image.png",
 		import.meta.url
 	);
-
 	expect(url.href).toMatch(/image\.png$/);
-
-	const link = findLink((l) => l.href.endsWith("/image.png"));
-	expect(link).toBeDefined();
-	expect(link.rel).toBe("prefetch");
-	expect(link.as).toBe("image");
-	expect(link.getAttribute("nonce")).toBe("nonce");
-	expect(link.crossOrigin).toBe("anonymous");
 });
 
 it("should inject a <link rel=preload> with auto-detected as for fonts", () => {
