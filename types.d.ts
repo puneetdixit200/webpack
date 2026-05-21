@@ -17612,9 +17612,9 @@ declare interface Output {
 	publicPath?: string | ((pathData: PathData, assetInfo?: AssetInfo) => string);
 
 	/**
-	 * Project-wide defaults for `webpackPrefetch` / `webpackPreload` / `webpackFetchPriority` on URL-referenced assets (e.g. `new URL(..., import.meta.url)`). Per-call magic comments still take precedence.
+	 * Project-wide defaults for `webpackPrefetch` / `webpackPreload` / `webpackFetchPriority` on URL-referenced assets (e.g. `new URL(..., import.meta.url)`, `url(...)` in CSS). Per-call magic comments still take precedence. Pass an array to scope hints to specific asset paths via `test` / `include` / `exclude`.
 	 */
-	resourceHints?: ResourceHints;
+	resourceHints?: ResourceHintsRule | ResourceHintsRule[];
 
 	/**
 	 * This option enables loading async chunks via a custom script type, such as script type="module".
@@ -17930,9 +17930,9 @@ declare interface OutputNormalized {
 	publicPath?: string | ((pathData: PathData, assetInfo?: AssetInfo) => string);
 
 	/**
-	 * Project-wide defaults for `webpackPrefetch` / `webpackPreload` / `webpackFetchPriority` on URL-referenced assets (e.g. `new URL(..., import.meta.url)`). Per-call magic comments still take precedence.
+	 * Project-wide defaults for `webpackPrefetch` / `webpackPreload` / `webpackFetchPriority` on URL-referenced assets (e.g. `new URL(..., import.meta.url)`, `url(...)` in CSS). Per-call magic comments still take precedence. Pass an array to scope hints to specific asset paths via `test` / `include` / `exclude`.
 	 */
-	resourceHints?: ResourceHints;
+	resourceHints?: ResourceHintsRule | ResourceHintsRule[];
 
 	/**
 	 * This option enables loading async chunks via a custom script type, such as script type="module".
@@ -20512,23 +20512,53 @@ declare interface ResourceDataWithData {
 }
 
 /**
- * Project-wide defaults for `webpackPrefetch` / `webpackPreload` / `webpackFetchPriority` on URL-referenced assets (e.g. `new URL(..., import.meta.url)`). Per-call magic comments still take precedence.
+ * One resource-hint default rule. `test` / `include` / `exclude` match against the asset's request; omit all three to apply to every asset.
  */
-declare interface ResourceHints {
+declare interface ResourceHintsRule {
+	/**
+	 * A condition matcher.
+	 */
+	exclude?:
+		| string
+		| RegExp
+		| ((value: string) => boolean)
+		| RuleSetLogicalConditions
+		| RuleSetCondition[];
+
 	/**
 	 * Default fetchpriority for prefetch / preload links.
 	 */
 	fetchPriority?: false | "auto" | "low" | "high";
 
 	/**
-	 * When true, emit `<link rel="prefetch">` for every URL asset that has no explicit hint comment.
+	 * A condition matcher.
+	 */
+	include?:
+		| string
+		| RegExp
+		| ((value: string) => boolean)
+		| RuleSetLogicalConditions
+		| RuleSetCondition[];
+
+	/**
+	 * When true, emit `<link rel="prefetch">` for matching assets without an explicit hint comment.
 	 */
 	prefetch?: boolean;
 
 	/**
-	 * When true, emit `<link rel="preload">` for every URL asset that has no explicit hint comment.
+	 * When true, emit `<link rel="preload">` for matching assets without an explicit hint comment.
 	 */
 	preload?: boolean;
+
+	/**
+	 * A condition matcher.
+	 */
+	test?:
+		| string
+		| RegExp
+		| ((value: string) => boolean)
+		| RuleSetLogicalConditions
+		| RuleSetCondition[];
 }
 declare interface ResourceSchemeData {
 	/**

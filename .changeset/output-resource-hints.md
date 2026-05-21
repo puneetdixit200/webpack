@@ -2,4 +2,15 @@
 "webpack": minor
 ---
 
-Add `output.resourceHints` — a project-wide default for `webpackPrefetch` / `webpackPreload` / `webpackFetchPriority` on URL-referenced assets. Lives on `output` (not on the JS parser) so the same defaults can be honored by future URL emitters in CSS / HTML, not just JavaScript. A magic comment on a specific `new URL(...)` still wins over the project-wide default. Exposed by `ResourceHintPlugin.getCompilationDefaults(compilation)` for parser plugins to read.
+Add `output.resourceHints` — project-wide defaults for `webpackPrefetch` / `webpackPreload` / `webpackFetchPriority` on URL-referenced assets. Accepts a single rule or an array of rules, each with optional `test` / `include` / `exclude` (standard webpack condition matchers) so the defaults can target specific asset paths:
+
+```js
+output: {
+	resourceHints: [
+		{ test: /\.(png|jpg|webp)$/, prefetch: true, fetchPriority: "low" },
+		{ test: /\.woff2$/, preload: true, fetchPriority: "high" }
+	];
+}
+```
+
+Honored by both `new URL(..., import.meta.url)` in JavaScript and `url(...)` in CSS (`experiments.css`). Lives on `output` rather than on the JS parser so the same defaults reach every URL emitter; future emitters (HTML, etc.) can read the same config via `ResourceHintPlugin.getCompilationResolver(compilation)`. A per-call magic comment still wins over the project-wide default.

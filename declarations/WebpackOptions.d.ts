@@ -619,6 +619,10 @@ export type Path = string;
  */
 export type Pathinfo = "verbose" | boolean;
 /**
+ * Project-wide defaults for `webpackPrefetch` / `webpackPreload` / `webpackFetchPriority` on URL-referenced assets (e.g. `new URL(..., import.meta.url)`, `url(...)` in CSS). Per-call magic comments still take precedence. Pass an array to scope hints to specific asset paths via `test` / `include` / `exclude`.
+ */
+export type ResourceHints = ResourceHintsRule[] | ResourceHintsRule;
+/**
  * This option enables loading async chunks via a custom script type, such as script type="module".
  */
 export type ScriptType = false | "text/javascript" | "module";
@@ -2476,7 +2480,7 @@ export interface Output {
 	 */
 	publicPath?: PublicPath;
 	/**
-	 * Project-wide defaults for `webpackPrefetch` / `webpackPreload` / `webpackFetchPriority` on URL-referenced assets (e.g. `new URL(..., import.meta.url)`). Per-call magic comments still take precedence.
+	 * Project-wide defaults for `webpackPrefetch` / `webpackPreload` / `webpackFetchPriority` on URL-referenced assets (e.g. `new URL(..., import.meta.url)`, `url(...)` in CSS). Per-call magic comments still take precedence. Pass an array to scope hints to specific asset paths via `test` / `include` / `exclude`.
 	 */
 	resourceHints?: ResourceHints;
 	/**
@@ -2616,21 +2620,33 @@ export interface Environment {
 	templateLiteral?: boolean;
 }
 /**
- * Project-wide defaults for `webpackPrefetch` / `webpackPreload` / `webpackFetchPriority` on URL-referenced assets (e.g. `new URL(..., import.meta.url)`). Per-call magic comments still take precedence.
+ * One resource-hint default rule. `test` / `include` / `exclude` match against the asset's request; omit all three to apply to every asset.
  */
-export interface ResourceHints {
+export interface ResourceHintsRule {
+	/**
+	 * A condition matcher.
+	 */
+	exclude?: RuleSetCondition;
 	/**
 	 * Default fetchpriority for prefetch / preload links.
 	 */
 	fetchPriority?: "low" | "high" | "auto" | false;
 	/**
-	 * When true, emit `<link rel="prefetch">` for every URL asset that has no explicit hint comment.
+	 * A condition matcher.
+	 */
+	include?: RuleSetCondition;
+	/**
+	 * When true, emit `<link rel="prefetch">` for matching assets without an explicit hint comment.
 	 */
 	prefetch?: boolean;
 	/**
-	 * When true, emit `<link rel="preload">` for every URL asset that has no explicit hint comment.
+	 * When true, emit `<link rel="preload">` for matching assets without an explicit hint comment.
 	 */
 	preload?: boolean;
+	/**
+	 * A condition matcher.
+	 */
+	test?: RuleSetCondition;
 }
 /**
  * Use a Trusted Types policy to create urls for chunks.
@@ -4000,7 +4016,7 @@ export interface OutputNormalized {
 	 */
 	publicPath?: PublicPath;
 	/**
-	 * Project-wide defaults for `webpackPrefetch` / `webpackPreload` / `webpackFetchPriority` on URL-referenced assets (e.g. `new URL(..., import.meta.url)`). Per-call magic comments still take precedence.
+	 * Project-wide defaults for `webpackPrefetch` / `webpackPreload` / `webpackFetchPriority` on URL-referenced assets (e.g. `new URL(..., import.meta.url)`, `url(...)` in CSS). Per-call magic comments still take precedence. Pass an array to scope hints to specific asset paths via `test` / `include` / `exclude`.
 	 */
 	resourceHints?: ResourceHints;
 	/**
