@@ -15,3 +15,11 @@ it("should apply output.resourceHints rules to HTML <img src> asset deps", () =>
 	expect(link.as).toBe("image");
 	expect(link.getAttribute("fetchpriority")).toBe("low");
 });
+
+it("should let an `<!-- webpackPreload: true -->` comment before a tag override the rule default", () => {
+	// `logo.png` matches the PNG rule (prefetch), but the HTML comment
+	// right before the `<img>` lifts it to preload.
+	const link = findLink((l) => l.href.endsWith("/logo.png"));
+	expect(link).toBeDefined();
+	expect(link.rel).toBe("preload");
+});

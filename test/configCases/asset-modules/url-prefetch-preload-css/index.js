@@ -22,3 +22,11 @@ it("should apply output.resourceHints rules to CSS url() asset deps", () => {
 	expect(woff.as).toBe("font");
 	expect(woff.getAttribute("fetchpriority")).toBe("high");
 });
+
+it("should let `/* webpackPreload: true */` before `url(...)` override the rule default", () => {
+	// `data.png` matches the PNG rule (prefetch), but the comment lifts it
+	// to preload.
+	const link = findLink((l) => l.href.endsWith("/data.png"));
+	expect(link).toBeDefined();
+	expect(link.rel).toBe("preload");
+});
