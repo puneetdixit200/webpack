@@ -11932,21 +11932,6 @@ declare interface JavascriptParserOptions {
 	url?: boolean | "relative";
 
 	/**
-	 * Specifies global fetchPriority for new URL() resource hints.
-	 */
-	urlFetchPriority?: false | "auto" | "low" | "high";
-
-	/**
-	 * Specifies a global default for `webpackPrefetch` on new URL(..., import.meta.url).
-	 */
-	urlPrefetch?: boolean;
-
-	/**
-	 * Specifies a global default for `webpackPreload` on new URL(..., import.meta.url).
-	 */
-	urlPreload?: boolean;
-
-	/**
 	 * Disable or configure parsing of WebWorker syntax like new Worker() or navigator.serviceWorker.register().
 	 */
 	worker?: boolean | string[];
@@ -17627,6 +17612,11 @@ declare interface Output {
 	publicPath?: string | ((pathData: PathData, assetInfo?: AssetInfo) => string);
 
 	/**
+	 * Project-wide defaults for `webpackPrefetch` / `webpackPreload` / `webpackFetchPriority` on URL-referenced assets (e.g. `new URL(..., import.meta.url)`). Per-call magic comments still take precedence.
+	 */
+	resourceHints?: ResourceHints;
+
+	/**
 	 * This option enables loading async chunks via a custom script type, such as script type="module".
 	 */
 	scriptType?: false | "module" | "text/javascript";
@@ -17938,6 +17928,11 @@ declare interface OutputNormalized {
 	 * The 'publicPath' specifies the public URL address of the output files when referenced in a browser.
 	 */
 	publicPath?: string | ((pathData: PathData, assetInfo?: AssetInfo) => string);
+
+	/**
+	 * Project-wide defaults for `webpackPrefetch` / `webpackPreload` / `webpackFetchPriority` on URL-referenced assets (e.g. `new URL(..., import.meta.url)`). Per-call magic comments still take precedence.
+	 */
+	resourceHints?: ResourceHints;
 
 	/**
 	 * This option enables loading async chunks via a custom script type, such as script type="module".
@@ -20514,6 +20509,26 @@ declare interface ResourceDataWithData {
 	fragment?: string;
 	context?: string;
 	data: ResourceSchemeData & Partial<ResolveRequest>;
+}
+
+/**
+ * Project-wide defaults for `webpackPrefetch` / `webpackPreload` / `webpackFetchPriority` on URL-referenced assets (e.g. `new URL(..., import.meta.url)`). Per-call magic comments still take precedence.
+ */
+declare interface ResourceHints {
+	/**
+	 * Default fetchpriority for prefetch / preload links.
+	 */
+	fetchPriority?: false | "auto" | "low" | "high";
+
+	/**
+	 * When true, emit `<link rel="prefetch">` for every URL asset that has no explicit hint comment.
+	 */
+	prefetch?: boolean;
+
+	/**
+	 * When true, emit `<link rel="preload">` for every URL asset that has no explicit hint comment.
+	 */
+	preload?: boolean;
 }
 declare interface ResourceSchemeData {
 	/**

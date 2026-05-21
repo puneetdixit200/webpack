@@ -2476,6 +2476,10 @@ export interface Output {
 	 */
 	publicPath?: PublicPath;
 	/**
+	 * Project-wide defaults for `webpackPrefetch` / `webpackPreload` / `webpackFetchPriority` on URL-referenced assets (e.g. `new URL(..., import.meta.url)`). Per-call magic comments still take precedence.
+	 */
+	resourceHints?: ResourceHints;
+	/**
 	 * This option enables loading async chunks via a custom script type, such as script type="module".
 	 */
 	scriptType?: ScriptType;
@@ -2610,6 +2614,23 @@ export interface Environment {
 	 * The environment supports template literals.
 	 */
 	templateLiteral?: boolean;
+}
+/**
+ * Project-wide defaults for `webpackPrefetch` / `webpackPreload` / `webpackFetchPriority` on URL-referenced assets (e.g. `new URL(..., import.meta.url)`). Per-call magic comments still take precedence.
+ */
+export interface ResourceHints {
+	/**
+	 * Default fetchpriority for prefetch / preload links.
+	 */
+	fetchPriority?: "low" | "high" | "auto" | false;
+	/**
+	 * When true, emit `<link rel="prefetch">` for every URL asset that has no explicit hint comment.
+	 */
+	prefetch?: boolean;
+	/**
+	 * When true, emit `<link rel="preload">` for every URL asset that has no explicit hint comment.
+	 */
+	preload?: boolean;
 }
 /**
  * Use a Trusted Types policy to create urls for chunks.
@@ -3643,18 +3664,6 @@ export interface JavascriptParserOptions {
 	 */
 	url?: "relative" | boolean;
 	/**
-	 * Specifies global fetchPriority for new URL() resource hints.
-	 */
-	urlFetchPriority?: "low" | "high" | "auto" | false;
-	/**
-	 * Specifies a global default for `webpackPrefetch` on new URL(..., import.meta.url).
-	 */
-	urlPrefetch?: boolean;
-	/**
-	 * Specifies a global default for `webpackPreload` on new URL(..., import.meta.url).
-	 */
-	urlPreload?: boolean;
-	/**
 	 * Disable or configure parsing of WebWorker syntax like new Worker() or navigator.serviceWorker.register().
 	 */
 	worker?: string[] | boolean;
@@ -3990,6 +3999,10 @@ export interface OutputNormalized {
 	 * The 'publicPath' specifies the public URL address of the output files when referenced in a browser.
 	 */
 	publicPath?: PublicPath;
+	/**
+	 * Project-wide defaults for `webpackPrefetch` / `webpackPreload` / `webpackFetchPriority` on URL-referenced assets (e.g. `new URL(..., import.meta.url)`). Per-call magic comments still take precedence.
+	 */
+	resourceHints?: ResourceHints;
 	/**
 	 * This option enables loading async chunks via a custom script type, such as script type="module".
 	 */

@@ -2147,18 +2147,6 @@
             }
           ]
         },
-        "urlFetchPriority": {
-          "description": "Specifies global fetchPriority for new URL() resource hints.",
-          "enum": ["low", "high", "auto", false]
-        },
-        "urlPrefetch": {
-          "description": "Specifies a global default for `webpackPrefetch` on new URL(..., import.meta.url).",
-          "type": "boolean"
-        },
-        "urlPreload": {
-          "description": "Specifies a global default for `webpackPreload` on new URL(..., import.meta.url).",
-          "type": "boolean"
-        },
         "worker": {
           "description": "Disable or configure parsing of WebWorker syntax like new Worker() or navigator.serviceWorker.register().",
           "anyOf": [
@@ -3851,6 +3839,9 @@
         "publicPath": {
           "$ref": "#/definitions/PublicPath"
         },
+        "resourceHints": {
+          "$ref": "#/definitions/ResourceHints"
+        },
         "scriptType": {
           "$ref": "#/definitions/ScriptType"
         },
@@ -4036,6 +4027,9 @@
         },
         "publicPath": {
           "$ref": "#/definitions/PublicPath"
+        },
+        "resourceHints": {
+          "$ref": "#/definitions/ResourceHints"
         },
         "scriptType": {
           "$ref": "#/definitions/ScriptType"
@@ -4696,6 +4690,25 @@
           "tsType": "((this: import('enhanced-resolve').Resolver, arg1: import('enhanced-resolve').Resolver) => void)"
         }
       ]
+    },
+    "ResourceHints": {
+      "description": "Project-wide defaults for `webpackPrefetch` / `webpackPreload` / `webpackFetchPriority` on URL-referenced assets (e.g. `new URL(..., import.meta.url)`). Per-call magic comments still take precedence.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fetchPriority": {
+          "description": "Default fetchpriority for prefetch / preload links.",
+          "enum": ["low", "high", "auto", false]
+        },
+        "prefetch": {
+          "description": "When true, emit `<link rel=\"prefetch\">` for every URL asset that has no explicit hint comment.",
+          "type": "boolean"
+        },
+        "preload": {
+          "description": "When true, emit `<link rel=\"preload\">` for every URL asset that has no explicit hint comment.",
+          "type": "boolean"
+        }
+      }
     },
     "RuleSetCondition": {
       "description": "A condition matcher.",

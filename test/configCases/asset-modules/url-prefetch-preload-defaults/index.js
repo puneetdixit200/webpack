@@ -5,7 +5,7 @@ const findLink = (predicate) =>
 		(el) => el._type === "link" && predicate(el)
 	);
 
-it("should apply parser.javascript.urlPrefetch to all `new URL` without comments", () => {
+it("should apply output.resourceHints.prefetch to all `new URL` without comments", () => {
 	const url = new URL("./image.png", import.meta.url);
 	expect(url.href).toMatch(/image\.png$/);
 
@@ -16,12 +16,12 @@ it("should apply parser.javascript.urlPrefetch to all `new URL` without comments
 	expect(link.getAttribute("fetchpriority")).toBe("low");
 });
 
-it("should let a magic-comment hint override the parser default", () => {
+it("should let a magic-comment hint override the project default", () => {
 	new URL(/* webpackPreload: true */ "./font.woff2", import.meta.url);
 
 	const link = findLink((l) => l.href.endsWith("/font.woff2"));
 	expect(link).toBeDefined();
-	// `webpackPreload: true` wins over `urlPrefetch: true`
+	// `webpackPreload: true` wins over `output.resourceHints.prefetch: true`
 	expect(link.rel).toBe("preload");
 	expect(link.as).toBe("font");
 });
