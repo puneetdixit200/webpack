@@ -150,6 +150,15 @@ describe("MultiCompiler", () => {
 				// codeGenerationResults is the single biggest post-build retainer
 				// and is not read by Stats — must be empty after the child finished.
 				expect(compilation.codeGenerationResults.map.size).toBe(0);
+				// presentationalDependencies are only consumed during codeGen.
+				for (const module of compilation.modules) {
+					if ("presentationalDependencies" in module) {
+						expect(module.presentationalDependencies).toBeUndefined();
+					}
+				}
+				// Build-phase scratch on the compilation should be cleared too.
+				expect(compilation.dependencyFactories.size).toBe(0);
+				expect(compilation.dependencyTemplates._map.size).toBe(0);
 				// Stats must still be usable on the slimmed compilation.
 				expect(typeof childStats.toJson().hash).toBe("string");
 			}
