@@ -141,6 +141,27 @@ describe("MultiCompiler", () => {
 		});
 	});
 
+	it("should release per-child compilation memory as each child finishes (#15521)", (done) => {
+		const compiler = createMultiCompiler();
+		compiler.run((err, stats) => {
+			if (err) return done(err);
+			for (const childStats of stats.stats) {
+				const compilation = childStats.compilation;
+				// codeGenerationResults is the single biggest post-build retainer
+				// and is not read by Stats — must be empty after the child finished.
+				expect(compilation.codeGenerationResults.map.size).toBe(0);
+				// Dependency LazySets feed watching/cache, not Stats.
+				expect(compilation.fileDependencies.size).toBe(0);
+				expect(compilation.contextDependencies.size).toBe(0);
+				expect(compilation.missingDependencies.size).toBe(0);
+				expect(compilation.buildDependencies.size).toBe(0);
+				// Stats must still be usable on the slimmed compilation.
+				expect(typeof childStats.toJson().hash).toBe("string");
+			}
+			compiler.close(done);
+		});
+	});
+
 	it("should watch again correctly after first compilation", (done) => {
 		const compiler = createMultiCompiler();
 		compiler.run((err, _stats) => {
