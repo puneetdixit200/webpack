@@ -13,4 +13,4 @@ output: {
 }
 ```
 
-Honored by both `new URL(..., import.meta.url)` in JavaScript and `url(...)` in CSS (`experiments.css`). Lives on `output` rather than on the JS parser so the same defaults reach every URL emitter; future emitters (HTML, etc.) can read the same config via `ResourceHintPlugin.getCompilationResolver(compilation)`. A per-call magic comment still wins over the project-wide default.
+Honored by `new URL(..., import.meta.url)` in JavaScript, `url(...)` in CSS (`experiments.css`), and `<img src>` / other asset URLs in HTML (`experiments.html`). Lives on `output` rather than on the JS parser so the same defaults reach every URL emitter; new emitters can plug in via `ResourceHintPlugin.getCompilationResolver(compilation)`. A per-call magic comment still wins over the project-wide default.
