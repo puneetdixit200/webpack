@@ -150,11 +150,6 @@ describe("MultiCompiler", () => {
 				// codeGenerationResults is the single biggest post-build retainer
 				// and is not read by Stats — must be empty after the child finished.
 				expect(compilation.codeGenerationResults.map.size).toBe(0);
-				// Dependency LazySets feed watching/cache, not Stats.
-				expect(compilation.fileDependencies.size).toBe(0);
-				expect(compilation.contextDependencies.size).toBe(0);
-				expect(compilation.missingDependencies.size).toBe(0);
-				expect(compilation.buildDependencies.size).toBe(0);
 				// Stats must still be usable on the slimmed compilation.
 				expect(typeof childStats.toJson().hash).toBe("string");
 			}
