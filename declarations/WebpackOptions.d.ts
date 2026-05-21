@@ -3643,6 +3643,18 @@ export interface JavascriptParserOptions {
 	 */
 	url?: "relative" | boolean;
 	/**
+	 * Specifies global fetchPriority for new URL() resource hints.
+	 */
+	urlFetchPriority?: "low" | "high" | "auto" | false;
+	/**
+	 * Specifies a global default for `webpackPrefetch` on new URL(..., import.meta.url).
+	 */
+	urlPrefetch?: boolean;
+	/**
+	 * Specifies a global default for `webpackPreload` on new URL(..., import.meta.url).
+	 */
+	urlPreload?: boolean;
+	/**
 	 * Disable or configure parsing of WebWorker syntax like new Worker() or navigator.serviceWorker.register().
 	 */
 	worker?: string[] | boolean;
